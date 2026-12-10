@@ -1,0 +1,55 @@
+name: IK Windows Build
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - IK-rebrand
+    paths:
+      - '.github/workflows/IK-build-windows.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    name: Windows x64 Release
+    runs-on: windows-latest
+    timeout-minutes: 150
+
+    env:
+      CARGO_TERM_COLOR: always
+      RUSTFLAGS: -C target-feature=+crt-static
+
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@1.95.0
+
+      - name: Build application
+        run: cargo build --release -p mp-gui --bin planner
+
+      - name: Smoke test
+        env:
+          MP_SMOKE: "1"
+          MP_NO_TILES: "1"
+          MP_NO_RECORD: "1"
+        run: ./target/release/planner.exe
+
+      - name: Prepare package
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path "IK-Windows"
+          Copy-Item target/release/planner.exe IK-Windows/
+          Copy-Item LICENSE, NOTICE, THIRD_PARTY_LICENSES, README.md IK-Windows/
+          Copy-Item -Recurse tools/sitl/wasm IK-Windows/sitl-wasm
+          git rev-parse HEAD | Set-Content IK-Windows/BUILD-COMMIT.txt
+
+      - name: Upload Windows application
+        uses: actions/upload-artifact@v4
+        with:
+          name: IK-Windows-x64
+          path: IK-Windows/
+          retention-days: 30
