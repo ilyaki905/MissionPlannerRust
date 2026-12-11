@@ -1,12 +1,10 @@
-name: IK Windows Build
+name: itech905 Windows Build
 
 on:
   workflow_dispatch:
   push:
     branches:
       - IK-rebrand
-    paths:
-      - '.github/workflows/IK-build-windows.yml'
 
 permissions:
   contents: read

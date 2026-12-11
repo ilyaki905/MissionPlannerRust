@@ -1171,11 +1171,11 @@ impl MissionPlanner {
     fn serve(&mut self, plugin: usize, body: RequestBody, view: &TelemetryView) {
         let name = self.plugins.name(plugin);
         match body {
-            // "Plugin Init {name} {version} by {author}". `// C#: Plugin/PluginLoader.cs:177`
+            // Display plugin name and version.
             RequestBody::Started(info) => {
                 self.file_status = Some(format!(
-                    "Plugin Init {} {} by {}",
-                    info.name, info.version, info.author
+                    "Plugin Init {} {}",
+                    info.name, info.version
                 ));
             }
             RequestBody::NotLoaded(reason) => {
