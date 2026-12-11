@@ -1,6 +1,8 @@
 [package]
 name = "mp-gui"
-description = "The graphical front end"
+description = "itech905 Ground Control Station"
+homepage = "https://itech905.info"
+repository.workspace = true
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true

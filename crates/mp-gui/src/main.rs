@@ -33,7 +33,7 @@ use mp_os::fs::FsExt as _;
 /// the screen buttons both carry it. Mission Planner shows its own name and version there
 /// (`MainV2.cs:817, 1741`); this application is not Mission Planner, and its title says which it
 /// is - which is also how the GUI runner tells our window from a real Mission Planner's.
-pub const PRODUCT_NAME: &str = "MissionPlannerRust";
+pub const PRODUCT_NAME: &str = "itech905";
 
 mod box_keys;
 mod click_log;
@@ -250,9 +250,9 @@ fn overlay_layer() -> gpui::Div {
 }
 
 /// Under the product's name in the header (the owner, 2026-10-04).
-const BYLINE: &str = "by David Buzz";
+const BYLINE: &str = "by Ilya Kolabukhov";
 /// What the byline says when the pointer is over it (the owner's words, 2026-10-04).
-const BYLINE_TIP: &str = ".. and with thanks to the OG Michael Oborne";
+const BYLINE_TIP: &str = ".. Rebranded by Ilya Kolabukhov";
 
 /// What the status line says at the start of a visit that left logs unread (web/www/storage.js):
 /// they are still in the browser's storage, only not loaded.
@@ -5206,7 +5206,7 @@ mod tests {
     /// Mission Planner's by it (tools/gui-test.sh's WINDOW_TITLE).
     #[test]
     fn the_product_name_is_the_owners_and_not_mission_planners() {
-        assert_eq!(super::PRODUCT_NAME, "MissionPlannerRust");
+        assert_eq!(super::PRODUCT_NAME, "itech905");
         assert!(!super::PRODUCT_NAME.contains(' '));
         let runner = mp_os::fs::read_to_string(
             std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../tools/gui-test.sh"),
@@ -5408,8 +5408,8 @@ mod tests {
     /// 2026-10-04); the old sub-title is gone.
     #[test]
     fn the_byline_names_the_author_and_thanks_mission_planners() {
-        assert_eq!(BYLINE, "by David Buzz");
-        assert_eq!(BYLINE_TIP, ".. and with thanks to the OG Michael Oborne");
+        assert_eq!(BYLINE, "by Ilya Kolabukhov");
+        assert_eq!(BYLINE_TIP, ".. Rebranded by Ilya Kolabukhov");
         let source = include_str!("main.rs");
         assert!(!source.contains(concat!("Rust port", " - gpui")));
     }

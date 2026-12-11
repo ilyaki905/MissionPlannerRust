@@ -42,7 +42,7 @@ jobs:
         shell: pwsh
         run: |
           New-Item -ItemType Directory -Force -Path "IK-Windows"
-          Copy-Item target/release/planner.exe IK-Windows/
+          Copy-Item target/release/planner.exe IK-Windows/itech905.exe
           Copy-Item LICENSE, NOTICE, THIRD_PARTY_LICENSES, README.md IK-Windows/
           Copy-Item -Recurse tools/sitl/wasm IK-Windows/sitl-wasm
           git rev-parse HEAD | Set-Content IK-Windows/BUILD-COMMIT.txt
@@ -50,6 +50,6 @@ jobs:
       - name: Upload Windows application
         uses: actions/upload-artifact@v4
         with:
-          name: IK-Windows-x64
+          name: itech905-Windows-x64
           path: IK-Windows/
           retention-days: 30

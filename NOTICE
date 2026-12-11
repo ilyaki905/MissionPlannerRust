@@ -67,3 +67,26 @@ mono's serial port listing, the PX4 uploader, libcanard, the MAVLink
 definitions, ArduPilot's parameter metadata, LogAnalyzer and OSD font,
 RFDesign's RFDLib, GMap.NET) with their notices, the programs whose behaviour
 is reproduced, and every Rust crate the binaries are built from.
+
+itech905 modification
+---------------------
+
+Modified by Ilya Kolabukhov
+Date: 2026-12-11
+
+Changes:
+- Product name and visual identity.
+- Application title and branding information.
+- Help screen content and website links.
+- Default update repository.
+- Application package and executable name.
+
+Based on MissionPlannerRust by David "Buzz" Bussenschutt.
+
+Repository:
+https://github.com/ilyaki905/MissionPlannerRust
+
+Website:
+https://itech905.info
+
+This modified version is distributed under GPL-3.0-only.

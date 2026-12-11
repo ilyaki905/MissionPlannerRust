@@ -137,7 +137,7 @@ BIN="${MP_GUI_BIN:-$ROOT/target/debug/planner}"
 # the window. A script about Tailscale chooses its own: `env FAKE_TAILSCALE_STATE needslogin`,
 # or `env MP_TAILSCALE_CLI none` for none installed.
 export MP_TAILSCALE_CLI="${MP_TAILSCALE_CLI:-$ROOT/tests/gui/fake-tailscale.sh}"
-WINDOW_TITLE="MissionPlannerRust"
+WINDOW_TITLE="itech905"
 [ -x "$BIN" ] || { echo "binary not built: $BIN" >&2; exit 1; }
 : "${DISPLAY:=:0}"
 export DISPLAY

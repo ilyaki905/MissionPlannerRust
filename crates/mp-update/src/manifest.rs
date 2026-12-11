@@ -438,11 +438,11 @@ pub(crate) mod tests {
         let none = |_: &str| None;
         assert_eq!(
             manifest_url(Channel::Stable, &none),
-            "https://github.com/davidbuzz/MissionPlannerRust/releases/latest/download/update.json"
+            "https://github.com/ilyaki905/MissionPlannerRust/releases/latest/download/update.json"
         );
         assert_eq!(
             manifest_url(Channel::Beta, &none),
-            "https://github.com/davidbuzz/MissionPlannerRust/releases/download/beta/update.json"
+            "https://github.com/ilyaki905/MissionPlannerRust/releases/download/beta/update.json"
         );
         let set = |key: &str| Some(format!("http://127.0.0.1:5793/{key}.json"));
         assert_eq!(

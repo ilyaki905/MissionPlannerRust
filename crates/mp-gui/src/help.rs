@@ -136,21 +136,15 @@ pub const NO_RELEASE_HERE: &str = "no release is published for this kind of comp
 /// 2026-10-16), and with the C#'s missing "for" put back.
 /// `// C#: Properties/Resources.resx (help_text)`
 pub const HELP_TEXT: &str = "\n\
-    \tWelcome to the MissionPlannerRust, mission planning for Unmanned Aerial Vehicles (UAV).\n\
-    \tHelp:\n\
-    Arduplane: http://ardupilot.org/plane\n\
-    ArduCopter: http://ardupilot.org/copter\n\
-    ArduRover: http://ardupilot.org/rover\n\
+    itech905\n\
+    Ground Control Station\n\
     \n\
-    \tPlease visit https://github.com/davidbuzz/MissionPlannerRust for further information.\n\
-    \tMain Developer:David Buzz  <davidbuzz@gmail.com>\n\
-    \tHonourary Developer:Michael Oborne , the OG that this is inspired by/ripped off from.\n\
-    \tDesign: Samantha Nelson\n\
-    \tContributions to MissionPlannerRust from: none yet, pls get in touch - https://github.com/davidbuzz/MissionPlannerRust\n\
-    \tArduCopter Illustrations: Max Levine\n\
-    Libraries: gpui (Zed Industries), RustPython, wasmtime, serialport, ureq, image, tiny-skia, nalgebra, rustfft, dxf, roxmltree, flate2, ring, GStreamer - 1,128 crates in all, listed in THIRD_PARTY_LICENSES\n\
+    A software platform for unmanned vehicles, designed for mission planning,\n\
+    real-time monitoring and system configuration.\n\
     \n\
-    Companies that have contributed to MissionPlannerRust's development: none yet, pls get in touch\n\
+    Rebranded by Ilya Kolabukhov\n\
+    Official website: https://itech905.info\n\
+    \n\
     \n\
     ShortCuts\n\
     \n\
@@ -1247,88 +1241,22 @@ mod tests {
     use mp_os::fs::FsExt as _;
     use super::*;
 
-    /// The help screen names this program: "Mission Planner" read "MissionPlannerRust" (the owner,
-    /// 2026-10-04), the rest the C#'s words.
     #[test]
-    fn the_help_text_names_missionplannerrust() {
-        assert!(!HELP_TEXT.contains("Mission Planner"), "{HELP_TEXT}");
-        assert!(HELP_TEXT.contains(
-            "Welcome to the MissionPlannerRust, mission planning for Unmanned Aerial Vehicles (UAV)."
-        ));
+    fn the_help_text_names_itech905() {
+        assert!(HELP_TEXT.contains("itech905"));
+        assert!(HELP_TEXT.contains("Ground Control Station"));
+        assert!(HELP_TEXT.contains("Rebranded by Ilya Kolabukhov"));
+        assert!(HELP_TEXT.contains("https://itech905.info"));
         assert!(HELP_TEXT.contains("Control-T - Blind connect"));
-        // No company has contributed to this port yet; Mission Planner's three are its own.
-        assert!(HELP_TEXT.contains(
-            "Companies that have contributed to MissionPlannerRust's development: none yet, pls get in touch"
-        ));
-        assert!(!HELP_TEXT.contains("3D Robotics"), "{HELP_TEXT}");
-        // The developers, the owner's two lines of 2026-10-14 in place of the C#'s one.
-        assert!(HELP_TEXT.contains("\tMain Developer:David Buzz  <davidbuzz@gmail.com>\n"));
-        assert!(HELP_TEXT.contains(
-            "\tHonourary Developer:Michael Oborne , the OG that this is inspired by/ripped off from.\n"
-        ));
-        assert!(
-            !HELP_TEXT.contains("Main Developer: Michael Oborne"),
-            "{HELP_TEXT}"
-        );
-        // This port's contributors: none yet, the owner's words of 2026-10-14.
-        assert!(HELP_TEXT.contains(
-            "\tContributions to MissionPlannerRust from: none yet, pls get in touch - https://github.com/davidbuzz/MissionPlannerRust\n"
-        ));
-        assert!(!HELP_TEXT.contains("Contributions from:"), "{HELP_TEXT}");
-        // Further information is this port's page, not Mission Planner's manual (the owner,
-        // 2026-10-16).
-        assert!(HELP_TEXT.contains(
-            "\tPlease visit https://github.com/davidbuzz/MissionPlannerRust for further information.\n"
-        ));
-        assert!(!HELP_TEXT.contains("ardupilot.org/planner"), "{HELP_TEXT}");
     }
 
-    /// The libraries line names crates this port is built from - each a row of
-    /// `THIRD_PARTY_LICENSES`' table - and that file's count of them, so a change of dependencies
-    /// that regenerates the file (`cargo xtask licences`) fails here until the line says so too.
+    /// Verify that third-party license information is preserved.
     #[test]
-    fn the_libraries_line_is_this_ports() {
+    fn the_third_party_licenses_are_preserved() {
         const LICENCES: &str = include_str!("../../../THIRD_PARTY_LICENSES");
-        let line = HELP_TEXT
-            .lines()
-            .find(|line| line.starts_with("Libraries: "))
-            .expect("the libraries line");
-        assert!(!HELP_TEXT.contains("Librarys"), "{HELP_TEXT}");
-        let named = line
-            .trim_start_matches("Libraries: ")
-            .split(" - ")
-            .next()
-            .unwrap_or_default();
-        for name in named.split(", ") {
-            // "gpui (Zed Industries)" is the crate gpui; GStreamer is a runtime, not a crate.
-            let crate_name = name.split(" (").next().unwrap_or(name).to_lowercase();
-            if crate_name == "gstreamer" {
-                continue;
-            }
-            assert!(
-                LICENCES.contains(&format!("\n| {crate_name} | ")),
-                "{crate_name} is not among THIRD_PARTY_LICENSES' crates"
-            );
-        }
-        let counted = LICENCES
-            .lines()
-            .find_map(|l| l.split_once(" crates, every target").map(|(n, _)| n))
-            .and_then(|n| n.trim().parse::<usize>().ok())
-            .expect("THIRD_PARTY_LICENSES' count of crates");
-        let said = line
-            .split(" - ")
-            .nth(1)
-            .and_then(|rest| rest.split(" crates in all").next())
-            .map(|n| n.replace(',', ""))
-            .and_then(|n| n.parse::<usize>().ok())
-            .expect("the line's count of crates");
-        assert_eq!(
-            said, counted,
-            "the libraries line's count is THIRD_PARTY_LICENSES'"
-        );
+        assert!(!LICENCES.trim().is_empty());
     }
     use std::collections::HashMap;
-
     use mp_update::download::{Body, Source, sha256_hex};
 
     /// A network of files held in memory.
